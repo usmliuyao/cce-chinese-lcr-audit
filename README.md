@@ -102,6 +102,10 @@ The scripts run the protocol unchanged on new data.
 - `charge_whitelist.json` sha256 =
   `4c87ec911d6a9aa45689e082d17c84d1eaee1d23cd387c53aaff383f33351315` (258 entries).
 - Every result JSON records the sha256 of all of its inputs.
+- Each result JSON records a `script_sha256` for the *generator* that produced it; the
+  bundled `eval_cce_main.py` / `eval_cce_counterfactual.py` are lightly cleaned, numerically
+  equivalent versions of those generators (the NDCG, candidate-pool, tie-break, and bootstrap
+  logic is unchanged and reproduces the released per-system values).
 
 ### Scope
 
@@ -111,7 +115,7 @@ closure-ratio CI, and the audit decision rules, computed over the underlying
 per-system per-query score JSONs used to produce the released result JSONs. The
 per-system **score-generation step** (running each ranker and the model-free
 charge-overlap oracle rule) is described in Section 4 of the paper; its runner is
-not bundled here. The 65 per-system score JSONs behind our numbers (~67 MB) are
+not bundled here. The 65 per-system score JSONs behind our numbers (~8 MB) are
 available from the authors on request.
 
 ## Citation

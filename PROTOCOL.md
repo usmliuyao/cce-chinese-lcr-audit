@@ -38,4 +38,4 @@ Equivalence tolerance `ε_eq = 0.005` (one NDCG@10 rounding unit); closure
 threshold `ε_cl = 80%`.
 
 On the paper's three benchmarks: LeCaRDv2 (g=0.0012, Within-band),
-LeCaRDv1 (g=0.0254, κ=84.3%, Partial), CAIL2022 (g=0.0213, κ=76.0%, Out of spec).
+LeCaRDv1 (g=0.0254, κ=84.3%, Partial), CAIL2022 (g=0.0197, κ=77.4%, Out of spec).

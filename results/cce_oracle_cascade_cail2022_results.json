@@ -38,9 +38,9 @@
       "n_used": 40
     },
     "Qwen3-8B-Reranker": {
-      "ndcg10_mean": 0.8526729285208077,
-      "ci_low": 0.7770146201547403,
-      "ci_high": 0.8938587537817304,
+      "ndcg10_mean": 0.8510914330754025,
+      "ci_low": 0.7903926485217517,
+      "ci_high": 0.9026535040941921,
       "n_used": 40
     },
     "KELLER": {
@@ -70,11 +70,11 @@
   },
   "gap_closure": {
     "best_trained_baseline": "Qwen3-8B-Reranker",
-    "best_trained_ndcg": 0.8526729285208077,
+    "best_trained_ndcg": 0.8510914330754025,
     "bm25_ndcg": 0.763843622553224,
-    "gap": 0.08882930596758365,
-    "predicted_charge_cascade_closure_pct": -25.019485127263764,
-    "predicted_charge_oracle_closure_pct": -44.55859055955417,
+    "gap": 0.08724781052217845,
+    "predicted_charge_cascade_closure_pct": -25.47300025318308,
+    "predicted_charge_oracle_closure_pct": -45.36628083397884,
     "note": "best_trained excludes KELLER (which is upper-bound only); chosen as max of {BGE-M3, SAILER, RoBERTa, Qwen3-8B-Reranker}"
   },
   "classifier_inference_top1_acc_on_cail": "0.410 (from infer_charge_classifier_cail.py)",
@@ -93,5 +93,6 @@
   "bootstrap_seed": 20260528,
   "bootstrap_B": 10000,
   "ndcg_formula": "KELLER official: 2^(g-1) if g>=1 else 0; did-desc tie-break",
-  "timestamp_utc": "2026-05-27T07:40:30Z"
+  "timestamp_utc": "2026-05-27T07:40:30Z",
+  "qwen_pool_correction_note": "Qwen3-8B-Reranker CAIL2022 NDCG@10 recomputed on the canonical shared-BM25 candidate pool (release/eval_cce_main.py convention), correcting an earlier per-system-pool value 0.8526729285208077 -> 0.8510914331 so this file agrees with cce_main_cail2022_results.json and cce_counterfactual_cail2022_results.json; gap_closure recomputed accordingly. Only Qwen3 was affected (all other systems already matched the shared pool)."
 }
