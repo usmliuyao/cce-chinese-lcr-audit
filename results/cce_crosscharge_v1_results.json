@@ -1,0 +1,93 @@
+{
+  "script": "cce_crosscharge_gate.py",
+  "date": "2026-06-10",
+  "inputs": [
+    "serverH_bundle/lecardv1_withincharge.jsonl",
+    "b1_cache/keller_ckpt600_ajjbqk_scores.json",
+    "b1_cache/bm25_ajjbqk_scores.json"
+  ],
+  "counts": {
+    "pairs_total": 3228,
+    "relevant_ge2": 2168,
+    "crossrel": 916,
+    "crossrel_share": 0.4225092250922509,
+    "crossrel_empty_charge": 8,
+    "crossrel_overlap_violation": 0
+  },
+  "grade_structure": {
+    "2": [
+      519,
+      1056
+    ],
+    "3": [
+      397,
+      1112
+    ]
+  },
+  "recall_split": {
+    "keller@10": {
+      "same": 0.6593042657691223,
+      "cross": 0.2642008182732653,
+      "n_q_same": 100,
+      "n_q_cross": 83,
+      "meanrank_same": 9.023128329307058,
+      "meanrank_cross": 15.999667324234915
+    },
+    "bm25@10": {
+      "same": 0.36818374501059437,
+      "cross": 0.37558766691270556,
+      "n_q_same": 101,
+      "n_q_cross": 84,
+      "meanrank_same": 15.086294942713302,
+      "meanrank_cross": 15.194709774377776
+    },
+    "keller@30": {
+      "same": 1.0,
+      "cross": 0.9987951807228916,
+      "n_q_same": 100,
+      "n_q_cross": 83,
+      "meanrank_same": 9.023128329307058,
+      "meanrank_cross": 15.999667324234915
+    },
+    "bm25@30": {
+      "same": 0.9694326575514697,
+      "cross": 0.9792429792429791,
+      "n_q_same": 101,
+      "n_q_cross": 84,
+      "meanrank_same": 15.086294942713302,
+      "meanrank_cross": 15.194709774377776
+    }
+  },
+  "recall10_grade3_split": {
+    "keller": {
+      "same": 0.6944982189368698,
+      "cross": 0.3067058042839666,
+      "n_q_same": 95,
+      "n_q_cross": 59
+    },
+    "bm25": {
+      "same": 0.4066886352050113,
+      "cross": 0.4381712810799428,
+      "n_q_same": 95,
+      "n_q_cross": 60
+    }
+  },
+  "within_cross_auc": {
+    "keller": {
+      "macro_auc": 0.8019474522832091,
+      "ci95": [
+        0.7577516885709389,
+        0.8431183365651785
+      ],
+      "n_q": 74
+    },
+    "bm25": {
+      "macro_auc": 0.5458305781761684,
+      "ci95": [
+        0.49364821459003155,
+        0.5967114227521577
+      ],
+      "n_q": 75
+    }
+  }
+}

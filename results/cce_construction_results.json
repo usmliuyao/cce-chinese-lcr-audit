@@ -1,0 +1,125 @@
+{
+  "script_sha256": "14e36507741238e154f2775f3861b99e744ab569c2a9b500c7a2bca284a08bda",
+  "timestamp_utc": "2026-05-27T06:37:52Z",
+  "bootstrap_B": 2000,
+  "bootstrap_seed": 0,
+  "benchmarks": {
+    "LeCaRDv2": {
+      "benchmark": "LeCaRDv2",
+      "charge_to_rel_macro_auc": 0.8711343602813132,
+      "lift_rel_ge_2": 4.493136609109905,
+      "association_rel_ge_2": {
+        "threshold": 2,
+        "p_overlap": 0.9676826064109301,
+        "p_no_overlap": 0.21536905965621841,
+        "lift": 4.493136609109905,
+        "n_overlap": 3806,
+        "n_no_overlap": 989
+      },
+      "n_all_positive_pool_queries": 47,
+      "note": "LeCaRDv2 is the reference/anchor benchmark; summary statistics from the construction probe (full per-pool arrays not stored)."
+    },
+    "LeCaRDv1": {
+      "benchmark": "LeCaRDv1",
+      "n_qids": 107,
+      "n_pairs": 3228,
+      "pool_size_dist": {
+        "min": 30,
+        "median": 30,
+        "max": 33
+      },
+      "pool_composition": {
+        "overlap_frac_mean": 0.38125177003681676,
+        "exact_frac_mean": 0.1602343528745398
+      },
+      "grade_distribution": {
+        "3": 1112,
+        "2": 1056,
+        "1": 638,
+        "0": 422
+      },
+      "grade_pct_ge_1": 0.869268897149938,
+      "grade_pct_ge_2": 0.6716232961586122,
+      "n_all_positive_pool_queries": 13,
+      "association_rel_ge_1": {
+        "threshold": 1,
+        "p_overlap": 1.0,
+        "p_no_overlap": 0.7891054472763618,
+        "lift": 1.2672577580747308,
+        "n_overlap": 1227,
+        "n_no_overlap": 2001
+      },
+      "association_rel_ge_2": {
+        "threshold": 2,
+        "p_overlap": 0.973920130399348,
+        "p_no_overlap": 0.4862568715642179,
+        "lift": 2.0028922722806737,
+        "n_overlap": 1227,
+        "n_no_overlap": 2001
+      },
+      "charge_to_rel_macro_auc": {
+        "value": 0.7592383903410395,
+        "ci_low": 0.7206589519540015,
+        "ci_high": 0.7948683475758568,
+        "n_eval": 94,
+        "n_skip_all_neg": 0,
+        "n_skip_all_pos": 13
+      },
+      "input_files_sha256": {
+        "qrels": "b076fca0af5350edb2b2d044b3b159d8e20651c18d0ce856f8cd4d17b20dcc5d",
+        "cand_charges": "0569d06b02e64c05248372034b42c3ddddd050a2110871602d57f6e040f2d62f"
+      }
+    },
+    "CAIL2022": {
+      "benchmark": "CAIL2022 stage2",
+      "n_qids": 40,
+      "n_pairs": 1200,
+      "pool_size_dist": {
+        "min": 30,
+        "median": 30.0,
+        "max": 30
+      },
+      "pool_composition": {
+        "overlap_frac_mean": 0.37833333333333335,
+        "exact_frac_mean": 0.3275
+      },
+      "grade_distribution": {
+        "1": 108,
+        "3": 523,
+        "2": 339,
+        "0": 230
+      },
+      "grade_pct_ge_1": 0.8083333333333333,
+      "grade_pct_ge_2": 0.7183333333333334,
+      "n_all_positive_pool_queries": 9,
+      "association_rel_ge_1": {
+        "threshold": 1,
+        "p_overlap": 0.9911894273127754,
+        "p_no_overlap": 0.6970509383378016,
+        "lift": 1.42197560149102,
+        "n_overlap": 454,
+        "n_no_overlap": 746
+      },
+      "association_rel_ge_2": {
+        "threshold": 2,
+        "p_overlap": 0.9823788546255506,
+        "p_no_overlap": 0.5576407506702413,
+        "lift": 1.761669772958319,
+        "n_overlap": 454,
+        "n_no_overlap": 746
+      },
+      "charge_to_rel_macro_auc": {
+        "value": 0.728471522334311,
+        "ci_low": 0.6524030182650054,
+        "ci_high": 0.8078393775737227,
+        "n_eval": 31,
+        "n_skip_all_neg": 0,
+        "n_skip_all_pos": 9
+      },
+      "input_files_sha256": {
+        "qrels": "3ec2a9f97c8e9ac1505dea771e3d8959f91e7bb7a9a75e3393f2225e523e78ee",
+        "cand_charges": "d89ade5bfdddfb715455545e87f734ad7c4e3e465595d27c655e7f5e623eb421"
+      }
+    }
+  }
+}

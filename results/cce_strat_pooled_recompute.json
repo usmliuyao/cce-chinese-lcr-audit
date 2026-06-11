@@ -1,0 +1,58 @@
+{
+  "script": "cce_strat_pooled_recompute.py",
+  "date": "2026-06-10",
+  "inputs": [
+    "cce_main_v2_results.json",
+    "cce_inputs_backup/data/LeCaRDv2/query_allcontext.json",
+    "all_results/fixc/sensitivity/sensitivity_summary.json"
+  ],
+  "cell1_self_verification": {
+    "n_strata_match": true,
+    "n_qids_match": true,
+    "small_lt3_match": true,
+    "size_hist_match": true
+  },
+  "cell1_strat_ge3_margin": {
+    "RoBERTa": {
+      "all_strata_macro": 0.8011275600688926,
+      "ge3_strata_macro": 0.7728499380383487
+    },
+    "BGE-M3": {
+      "all_strata_macro": 0.7928203422426628,
+      "ge3_strata_macro": 0.7784457102783339
+    },
+    "margin_roberta_minus_bgem3_all": 0.008307217826229785,
+    "margin_roberta_minus_bgem3_ge3": -0.005595772239985197,
+    "n_strata_all": 52,
+    "n_strata_ge3": 31
+  },
+  "cell2_pooled_depth_exact_holm": {
+    "target_pair": "SAILER__VS__Qwen3-8B-Reranker",
+    "family": "10 main pairs x 3 depths = 30 tests, Holm step-down",
+    "rows": [
+      {
+        "seed": 20260528,
+        "raw_p_at_10": 0.0031996800319968005,
+        "holm_within_depth_at_10": 0.031996800319968,
+        "holm_pooled_30tests_at_10": 0.09599040095990402,
+        "survives_alpha05_pooled": false
+      },
+      {
+        "seed": 20260529,
+        "raw_p_at_10": 0.0017998200179982,
+        "holm_within_depth_at_10": 0.017998200179982,
+        "holm_pooled_30tests_at_10": 0.053994600539946,
+        "survives_alpha05_pooled": false
+      },
+      {
+        "seed": 20260530,
+        "raw_p_at_10": 0.0015998400159984002,
+        "holm_within_depth_at_10": 0.015998400159984,
+        "holm_pooled_30tests_at_10": 0.04799520047995201,
+        "survives_alpha05_pooled": true
+      }
+    ],
+    "n_seeds_surviving": 1,
+    "n_seeds": 3
+  }
+}

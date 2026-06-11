@@ -1,0 +1,19 @@
+{
+  "script": "cce_crosscharge_falsify.py",
+  "date": "2026-06-10",
+  "n_pairs": 1886,
+  "n_pos": 908,
+  "n_queries": 102,
+  "auc_lexical_3gram": 0.5439807933118924,
+  "auc_chargepair_prior_loqo": 0.6564044552732335,
+  "auc_chargepair_prior_n_pairs": 593,
+  "auc_severity": 0.5467436690900246,
+  "auc_cand_length": 0.513599294613659,
+  "auc_cand_length_folded": 0.513599294613659,
+  "taxonomy": {
+    "distinct_pairs": 1027,
+    "recurring_ge2q": 100,
+    "coverage_recurring": 0.3144220572640509,
+    "ambiguous_recurring": 48
+  }
+}

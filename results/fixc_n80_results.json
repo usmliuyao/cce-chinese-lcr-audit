@@ -1,0 +1,77 @@
+{
+  "bench": "LeCaRDv2-train N=80 (HELD-OUT for thresholds; directional)",
+  "diag": {
+    "n_qids": 80,
+    "n_eligible": 80,
+    "missing_cand_json": 0,
+    "pool_min_med_max": [
+      27,
+      30,
+      30
+    ],
+    "q_overlap": "80/80",
+    "pair_overlap": "1867/2396",
+    "pair_exact": "1238/2396",
+    "relevant_overlap": "1844/2206",
+    "relevant_exact": "1235/2206",
+    "suffix_zui_normalizer_delta_pairs": 0
+  },
+  "oracle_tier_totals": {
+    "0": 529,
+    "1": 629,
+    "2": 1238
+  },
+  "per_system_baseline_ndcg10": {
+    "BM25": 0.7092393073161102,
+    "BGE-M3": 0.753731509397282,
+    "SAILER": 0.7721968983850698,
+    "RoBERTa": 0.7638815817756615,
+    "Qwen3-8B": 0.774630044884175
+  },
+  "per_system_occluded_ndcg10": {
+    "BM25": 0.7073628244392163,
+    "BGE-M3": 0.7502096162761149,
+    "SAILER": 0.7699792773834403,
+    "RoBERTa": 0.7648520230149856,
+    "Qwen3-8B": 0.7772769483804441
+  },
+  "counterfactual_drop": {
+    "BM25": 0.0018764828768939035,
+    "BGE-M3": 0.003521893121167019,
+    "SAILER": 0.0022176210016294773,
+    "RoBERTa": -0.0009704412393241046,
+    "Qwen3-8B": -0.0026469034962691707
+  },
+  "C1_oracle_ndcg10": 0.8562041010525462,
+  "C1_ci": [
+    0.8274578871629062,
+    0.8826963514576504
+  ],
+  "BM25_ndcg10": 0.7092393073161102,
+  "best_trained": "Qwen3-8B",
+  "best_trained_ndcg10": 0.774630044884175,
+  "gap_g": -0.08157405616837121,
+  "closure_kappa": 2.2474864056008133,
+  "closure_ci": [
+    1.5785575258143514,
+    3.4198847010500497
+  ],
+  "tri_state": "ABOVE-PANEL (C1 oracle exceeds best non-KELLER trained by > eps_eq)",
+  "frozen_thresholds": {
+    "eps_eq": 0.005,
+    "eps_cl": 0.8,
+    "B": 2000,
+    "seed": 20260528
+  },
+  "scorer_source_sha256": "567cef41051dc2b71d6428a1ed93a2ee0d487acc12a0d33e1d7f1c3d75d63b4e",
+  "main_buckets": {
+    "LeCaRDv2-test": "Within-band 99.2% (needs KELLER)",
+    "LeCaRDv1": "Partial 84.3%",
+    "CAIL2022": "OUT OF SPEC 76%"
+  },
+  "CAVEATS": [
+    "~30-cand TRAIN pool may inflate closure",
+    "NO KELLER in panel -> Above-panel expected, not Within-band",
+    "N=80 = TRAIN queries -> held-out for thresholds, NOT for LeCaRDv2-trained models (BGE-M3 contaminated)"
+  ]
+}

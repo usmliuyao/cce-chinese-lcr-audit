@@ -1,0 +1,304 @@
+{
+  "bench": "v2",
+  "n_eligible_qids": 160,
+  "n_strata": 52,
+  "main_systems": [
+    "BM25",
+    "BGE-M3",
+    "SAILER",
+    "RoBERTa",
+    "Qwen3-8B-Reranker"
+  ],
+  "upper_bound_systems": [
+    "KELLER"
+  ],
+  "headline_finding": {
+    "summary": "Under charge-name occlusion (258-charge whitelist, fact field masked), the five main systems change by -0.06 to +0.33 percentage points in NDCG@10. KELLER is reported separately and is NOT in the main FWER family: its pre-cached LLM-decomposed crime-fact dictionaries encode charge as structural metadata, so its occlusion is pipeline-internal and not directly comparable to the text-level mask. KELLER changes by +4.05 pp, reported as an external diagnostic only; we make no system-level claim of charge reliance. The probe strips explicit charge names but not implicit charge cues (statute references, characteristic fact patterns), so a drop is identification-limited.",
+    "main_drop_range_pp": [
+      -0.000628713214349808,
+      0.0033396234719385337
+    ],
+    "keller_drop_pp": 0.040472118091486625,
+    "main_FWER_gate_triggered": false
+  },
+  "occlusion_lexicon": {
+    "source": "charge_whitelist.json (PRC criminal-law charges, 258 entries)",
+    "path": "charge_whitelist.json",
+    "sha256": "4c87ec911d6a9aa45689e082d17c84d1eaee1d23cd387c53aaff383f33351315",
+    "n_charges": 258,
+    "note": "Superset of train-only (89) AND gold-expanded (142) lexicons; reused from existing prior occlusion runs to avoid additional GPU re-encoding. Practical coverage equivalence verified earlier (0.0 v2-query Δ between 89 and 142 lexicons)."
+  },
+  "occlusion_semantics_per_system": {
+    "BM25": "QD-occlusion on fact-field text via 258-charge whitelist (placeholder [罪名])",
+    "BGE-M3": "QD-occlusion on fact-field text via 258-charge whitelist (placeholder [罪名])",
+    "SAILER": "QD-occlusion on fact-field text via 258-charge whitelist (placeholder [罪名])",
+    "RoBERTa": "QD-occlusion on fact-field text via 258-charge whitelist (placeholder [罪名])",
+    "Qwen3-8B-Reranker": "QD-occlusion on fact-field text via 258-charge whitelist (placeholder [罪名])",
+    "KELLER": "KELLER pipeline-internal occlusion: charge-name masked in slot prefix AND body of LLM-decomposed crime-fact dicts (`_both_` variant). NOT directly comparable to text-only QD-occlusion used for the 5 main systems; reported as upper-bound analog."
+  },
+  "pool_consistency_per_system": {
+    "BM25": {
+      "baseline_pairs": 4795,
+      "occluded_pairs": 4795,
+      "baseline_only": 0,
+      "occluded_only": 0,
+      "passes_b_subset_of_o": true
+    },
+    "BGE-M3": {
+      "baseline_pairs": 4795,
+      "occluded_pairs": 4795,
+      "baseline_only": 0,
+      "occluded_only": 0,
+      "passes_b_subset_of_o": true
+    },
+    "SAILER": {
+      "baseline_pairs": 4795,
+      "occluded_pairs": 4795,
+      "baseline_only": 0,
+      "occluded_only": 0,
+      "passes_b_subset_of_o": true
+    },
+    "RoBERTa": {
+      "baseline_pairs": 4795,
+      "occluded_pairs": 4795,
+      "baseline_only": 0,
+      "occluded_only": 0,
+      "passes_b_subset_of_o": true
+    },
+    "Qwen3-8B-Reranker": {
+      "baseline_pairs": 4795,
+      "occluded_pairs": 4795,
+      "baseline_only": 0,
+      "occluded_only": 0,
+      "passes_b_subset_of_o": true
+    },
+    "KELLER": {
+      "baseline_pairs": 4795,
+      "occluded_pairs": 4795,
+      "baseline_only": 0,
+      "occluded_only": 0,
+      "passes_b_subset_of_o": true
+    }
+  },
+  "per_system_baseline_ndcg10": {
+    "BM25": 0.7422545083983454,
+    "BGE-M3": 0.7923093207980328,
+    "SAILER": 0.7924109977064477,
+    "RoBERTa": 0.7909082647140177,
+    "Qwen3-8B-Reranker": 0.8166162445567519,
+    "KELLER": 0.8773676574449116
+  },
+  "per_system_occluded_ndcg10": {
+    "BM25": 0.7410057958897684,
+    "BGE-M3": 0.7906451177842189,
+    "SAILER": 0.7919745872939419,
+    "RoBERTa": 0.790541837678904,
+    "Qwen3-8B-Reranker": 0.8140065019579286,
+    "KELLER": 0.8375901100765379
+  },
+  "per_system_delta_summary": {
+    "BM25": {
+      "equal_strata_macro": 0.0016807566832026215,
+      "ci_low": 1.1691032182850876e-05,
+      "ci_high": 0.0034782156874301694,
+      "all_eligible_mean": 0.0012487125085769205,
+      "in_main_FWER_family": true
+    },
+    "BGE-M3": {
+      "equal_strata_macro": 0.0033396234719385337,
+      "ci_low": -0.0005024039534717308,
+      "ci_high": 0.007680242906281569,
+      "all_eligible_mean": 0.0016642030138139907,
+      "in_main_FWER_family": true
+    },
+    "SAILER": {
+      "equal_strata_macro": 0.000369160502993638,
+      "ci_low": -0.0009608838055429564,
+      "ci_high": 0.001837228491585082,
+      "all_eligible_mean": 0.0004364104125058584,
+      "in_main_FWER_family": true
+    },
+    "RoBERTa": {
+      "equal_strata_macro": -0.000628713214349808,
+      "ci_low": -0.004032112627423437,
+      "ci_high": 0.00265257047447993,
+      "all_eligible_mean": 0.0003664270351136315,
+      "in_main_FWER_family": true
+    },
+    "Qwen3-8B-Reranker": {
+      "equal_strata_macro": 0.0021654874168088034,
+      "ci_low": -0.0011214356160591076,
+      "ci_high": 0.005727589209749225,
+      "all_eligible_mean": 0.0026097425988234084,
+      "in_main_FWER_family": true
+    },
+    "KELLER": {
+      "equal_strata_macro": 0.040472118091486625,
+      "ci_low": 0.019612538935792716,
+      "ci_high": 0.0640980180036304,
+      "all_eligible_mean": 0.039777547368373765,
+      "in_main_FWER_family": false
+    }
+  },
+  "pairwise_main_FWER_holm_corrected": {
+    "BM25__VS__BGE-M3": {
+      "delta_of_drops": -0.0016588667887359118,
+      "ci_low": -0.006428798193405534,
+      "ci_high": 0.00282017855654266,
+      "raw_p": 0.4811518848115188,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "BM25__VS__SAILER": {
+      "delta_of_drops": 0.0013115961802089835,
+      "ci_low": -0.0005911281358193777,
+      "ci_high": 0.0031787550885316778,
+      "raw_p": 0.1673832616738326,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "BM25__VS__RoBERTa": {
+      "delta_of_drops": 0.0023094698975524293,
+      "ci_low": -0.0015668195730348278,
+      "ci_high": 0.006454972009436084,
+      "raw_p": 0.2623737626237376,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "BM25__VS__Qwen3-8B-Reranker": {
+      "delta_of_drops": -0.0004847307336061816,
+      "ci_low": -0.004252524205206543,
+      "ci_high": 0.003035351661600399,
+      "raw_p": 0.8113188681131887,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "BGE-M3__VS__SAILER": {
+      "delta_of_drops": 0.0029704629689448958,
+      "ci_low": -0.0009699659331263688,
+      "ci_high": 0.007381818329954389,
+      "raw_p": 0.14578542145785423,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "BGE-M3__VS__RoBERTa": {
+      "delta_of_drops": 0.003968336686288341,
+      "ci_low": -0.001695816184099727,
+      "ci_high": 0.010013765221688575,
+      "raw_p": 0.1855814418558144,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "BGE-M3__VS__Qwen3-8B-Reranker": {
+      "delta_of_drops": 0.0011741360551297299,
+      "ci_low": -0.0026680170362872197,
+      "ci_high": 0.005108881542815248,
+      "raw_p": 0.5671432856714329,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "SAILER__VS__RoBERTa": {
+      "delta_of_drops": 0.0009978737173434464,
+      "ci_low": -0.0023415144454156365,
+      "ci_high": 0.00445160405765526,
+      "raw_p": 0.5651434856514349,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "SAILER__VS__Qwen3-8B-Reranker": {
+      "delta_of_drops": -0.0017963269138151652,
+      "ci_low": -0.005557214903054986,
+      "ci_high": 0.0013906656731725584,
+      "raw_p": 0.30716928307169283,
+      "holm_adj_p": 1.0,
+      "significant": false
+    },
+    "RoBERTa__VS__Qwen3-8B-Reranker": {
+      "delta_of_drops": -0.002794200631158611,
+      "ci_low": -0.007668865573792143,
+      "ci_high": 0.0017233753204290768,
+      "raw_p": 0.24997500249975002,
+      "holm_adj_p": 1.0,
+      "significant": false
+    }
+  },
+  "pairwise_keller_upperbound_NOT_FWER": {
+    "KELLER__VS__BM25": {
+      "delta_of_drops": 0.038791361408284014,
+      "ci_low": 0.017568885052259446,
+      "ci_high": 0.06207438626556245,
+      "raw_p": 0.00019998000199980003,
+      "note": "NOT in FWER family; KELLER upper-bound only."
+    },
+    "KELLER__VS__BGE-M3": {
+      "delta_of_drops": 0.03713249461954809,
+      "ci_low": 0.01560861505946066,
+      "ci_high": 0.06103606664475888,
+      "raw_p": 0.00039996000399960006,
+      "note": "NOT in FWER family; KELLER upper-bound only."
+    },
+    "KELLER__VS__SAILER": {
+      "delta_of_drops": 0.040102957588492985,
+      "ci_low": 0.019387264618505134,
+      "ci_high": 0.06356649709100862,
+      "raw_p": 0.00019998000199980003,
+      "note": "NOT in FWER family; KELLER upper-bound only."
+    },
+    "KELLER__VS__RoBERTa": {
+      "delta_of_drops": 0.041100831305836444,
+      "ci_low": 0.019943883323636016,
+      "ci_high": 0.06444300243239966,
+      "raw_p": 0.00019998000199980003,
+      "note": "NOT in FWER family; KELLER upper-bound only."
+    },
+    "KELLER__VS__Qwen3-8B-Reranker": {
+      "delta_of_drops": 0.03830663067467783,
+      "ci_low": 0.017472235616191763,
+      "ci_high": 0.06181106705791384,
+      "raw_p": 0.00039996000399960006,
+      "note": "NOT in FWER family; KELLER upper-bound only."
+    }
+  },
+  "rank_top3_baseline": [
+    "Qwen3-8B-Reranker",
+    "SAILER",
+    "BGE-M3"
+  ],
+  "rank_top3_occluded": [
+    "Qwen3-8B-Reranker",
+    "SAILER",
+    "BGE-M3"
+  ],
+  "rank_reversal_top3": false,
+  "decision_gate_a_significant_drop_difference": false,
+  "decision_gate_b_rank_reversal": false,
+  "decision_cf_analog_triggers": false,
+  "decision_text": "Charge-name occlusion: no main-family trigger on this benchmark (null). KELLER is reported separately as an external diagnostic.",
+  "input_files_sha256": {
+    "qrels_path_used": "./data/LeCaRDv2/test_relevence.trec",
+    "qrels_sha": "831b1b4053b8e793568f77bc13a456f1b1247ff17d3211761f93d0eeabde9f99",
+    "gold_source_path_used": "./data/LeCaRDv2/query_allcontext.json",
+    "gold_source_sha": "38c0c7af6d0dd06d663fc543eca0eb2b289ea121fb571e1634edd368681f97cc",
+    "occlusion_lexicon": "4c87ec911d6a9aa45689e082d17c84d1eaee1d23cd387c53aaff383f33351315",
+    "BM25_baseline": "bb5572f84b8e276609ab6a58771d6199cba98a7c278c49cb3315adbe72b1e8f4",
+    "BGE-M3_baseline": "863f26902b6fe713c8ea02605501c4c7da4c8c9f38b8dc638528d5f646e2b4a3",
+    "SAILER_baseline": "edd3c461a08ffd89ec141e20290b2963499e7e4d975e9912460dda3241ddd7e0",
+    "RoBERTa_baseline": "5b5767d9804e82e908014f82366f0b26711df2e885978d244d33c3587db2b38c",
+    "Qwen3-8B-Reranker_baseline": "57c26238c21ce70acfef1cddfab91209d8106f8451e873af404ab9306f90475a",
+    "KELLER_baseline": "6fdd66cf5035d191bde3803e2080cbda3303b2837609d2f16c13961447b6a20a",
+    "BM25_occluded": "3e143093ab6390d3411d0a5fc7728411620872341dba64819d0909e1cdf13674",
+    "BGE-M3_occluded": "3793342d70ab4320e07eee55972fcba5584830350dc7a90fc23c95892f7d104e",
+    "SAILER_occluded": "9638e84479e03cdcd7223e4d9e822d04436c5ad178387d4f2cf3064744537731",
+    "RoBERTa_occluded": "78dcb6df260d7a300e7450e95a863a365ab6d42c2ef3ee6265d3d32d3eb3acdc",
+    "Qwen3-8B-Reranker_occluded": "fb5acc8cee4f2fc3de3fd2cfb0b9d63093dbc262edfa398469b47d2f4beba6f6",
+    "KELLER_occluded": "bfb1936e71807e9e15955d64673146c357de0e2f2eeb2eff898295dc00f38671"
+  },
+  "script_sha256": "25d1a21414e58501ccb1cfdf5aee8b0b5b4dd7d6812cd410ee8c2690364e5274",
+  "ndcg_k": 10,
+  "bootstrap_seed": 20260528,
+  "bootstrap_B": 10000,
+  "fwer_alpha": 0.05,
+  "fwer_correction": "Holm-Bonferroni over MAIN_SYSTEMS C(5,2)=10 pairs only",
+  "ndcg_formula": "KELLER official: gain = 2^(g-1) if g>=1 else 0; did-desc tie-break",
+  "timestamp_utc": "2026-06-05T05:43:24Z"
+}

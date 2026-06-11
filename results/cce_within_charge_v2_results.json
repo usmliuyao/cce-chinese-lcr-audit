@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "script": "within_charge_pilot.py",
+    "metric": "ndcg@k",
+    "boot": 10000,
+    "seed": 20260602,
+    "anchor_fullpool_keller_at10": 0.8779,
+    "anchor_fullpool_bm25_at10": 0.7747,
+    "anchor_standard_gap_at10": 0.1032,
+    "query_charge_nonempty": 151,
+    "n_qids": 160,
+    "note": "within-charge residual = KELLER - BM25 NDCG@k restricted to the same-charge sub-pool; standard_gap = same KELLER - BM25 on the full pool over the SAME eligible queries; cluster-boot CI is the load-bearing one; query charge from query text, not labels"
+  },
+  "eligibility": {
+    "contrast": {
+      "label": "contrast (g>=2 AND g<=1)",
+      "n_q": 44,
+      "n_charge_clusters": 28,
+      "depths": {
+        "@5": {
+          "within_keller": 0.8777,
+          "within_bm25": 0.841,
+          "within_mean_delta": 0.0367,
+          "fullpool_keller": 0.8488,
+          "fullpool_bm25": 0.736,
+          "standard_gap": 0.1127,
+          "query_boot_ci95": [
+            -0.0015,
+            0.0771
+          ],
+          "cluster_boot_ci95": [
+            0.0011,
+            0.0727
+          ],
+          "leave_one_charge_out_range": [
+            0.0299,
+            0.047
+          ],
+          "n_pairs": 44
+        },
+        "@10": {
+          "within_keller": 0.9001,
+          "within_bm25": 0.8624,
+          "within_mean_delta": 0.0376,
+          "fullpool_keller": 0.871,
+          "fullpool_bm25": 0.7616,
+          "standard_gap": 0.1093,
+          "query_boot_ci95": [
+            0.0092,
+            0.0681
+          ],
+          "cluster_boot_ci95": [
+            0.0085,
+            0.0685
+          ],
+          "leave_one_charge_out_range": [
+            0.0315,
+            0.0471
+          ],
+          "n_pairs": 44
+        }
+      }
+    },
+    "ndcg": {
+      "label": "ndcg (idcg>0 AND grade-variance)",
+      "n_q": 104,
+      "n_charge_clusters": 48,
+      "depths": {
+        "@5": {
+          "within_keller": 0.8165,
+          "within_bm25": 0.7963,
+          "within_mean_delta": 0.0202,
+          "fullpool_keller": 0.8018,
+          "fullpool_bm25": 0.6998,
+          "standard_gap": 0.1019,
+          "query_boot_ci95": [
+            -0.0049,
+            0.0449
+          ],
+          "cluster_boot_ci95": [
+            -0.0044,
+            0.0427
+          ],
+          "leave_one_charge_out_range": [
+            0.0156,
+            0.0238
+          ],
+          "n_pairs": 104
+        },
+        "@10": {
+          "within_keller": 0.851,
+          "within_bm25": 0.8253,
+          "within_mean_delta": 0.0257,
+          "fullpool_keller": 0.8356,
+          "fullpool_bm25": 0.7262,
+          "standard_gap": 0.1094,
+          "query_boot_ci95": [
+            0.0055,
+            0.0449
+          ],
+          "cluster_boot_ci95": [
+            0.0079,
+            0.0431
+          ],
+          "leave_one_charge_out_range": [
+            0.0227,
+            0.0292
+          ],
+          "n_pairs": 104
+        }
+      }
+    }
+  }
+}

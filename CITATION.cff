@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or protocol, please cite the paper below."
+title: "CCE — Charge-Controlled Evaluation for Chinese Legal Case Retrieval"
+authors:
+  - family-names: Liu
+    given-names: Yao
+  - family-names: Tan
+    given-names: Tien-Ping
+  - family-names: Liu
+    given-names: Zhilan
+license: MIT
+preferred-citation:
+  type: article
+  title: "Charge as a Construct-Validity Factor in Chinese Legal Case Retrieval: A Cross-Benchmark Audit"
+  authors:
+    - family-names: Liu
+      given-names: Yao
+    - family-names: Tan
+      given-names: Tien-Ping
+    - family-names: Liu
+      given-names: Zhilan
+  year: 2026
+  journal: "arXiv preprint"
+  notes: "arXiv ID to appear"

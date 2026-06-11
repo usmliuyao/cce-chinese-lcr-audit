@@ -1,0 +1,27 @@
+ANCHOR full-pool KELLER@10 = 0.8779  BM25@10 = 0.7747  standard-gap +0.1032  (published KELLER ~0.8782)
+query-charge extracted: nonempty 151/160
+AUDIT (first 12 eligible-ish): 720:None; 730:敲诈勒索罪; 760:故意毁坏财物罪; 765:None; 735:聚众斗殴罪; 715:故意杀人罪; 785:抢夺罪; 790:污染环境罪; 770:故意伤害罪; 755:组织、领导传销活动罪; 795:失火罪; 800:挪用公款罪
+
+=== eligibility: contrast (g>=2 AND g<=1) ===  n_q=44  n_charge_clusters=28  (empty qc: 9)
+  @5: within KELLER 0.8777 vs BM25 0.8410 | mean Δ +0.0367 | full-pool KELLER 0.8488 vs BM25 0.7360 | standard-gap +0.1127
+        query-boot CI   [-0.0015, +0.0771]
+        cluster-boot CI [+0.0011, +0.0727]   (the honest one)
+        leave-1-charge-out mean range [+0.0299, +0.0470]
+  @10: within KELLER 0.9001 vs BM25 0.8624 | mean Δ +0.0376 | full-pool KELLER 0.8710 vs BM25 0.7616 | standard-gap +0.1093
+        query-boot CI   [+0.0092, +0.0681]
+        cluster-boot CI [+0.0085, +0.0685]   (the honest one)
+        leave-1-charge-out mean range [+0.0315, +0.0471]
+
+=== eligibility: ndcg (idcg>0 AND grade-variance) ===  n_q=104  n_charge_clusters=48  (empty qc: 9)
+  @5: within KELLER 0.8165 vs BM25 0.7963 | mean Δ +0.0202 | full-pool KELLER 0.8018 vs BM25 0.6998 | standard-gap +0.1019
+        query-boot CI   [-0.0049, +0.0449]
+        cluster-boot CI [-0.0044, +0.0427]   (the honest one)
+        leave-1-charge-out mean range [+0.0156, +0.0238]
+  @10: within KELLER 0.8510 vs BM25 0.8253 | mean Δ +0.0257 | full-pool KELLER 0.8356 vs BM25 0.7262 | standard-gap +0.1094
+        query-boot CI   [+0.0055, +0.0449]
+        cluster-boot CI [+0.0079, +0.0431]   (the honest one)
+        leave-1-charge-out mean range [+0.0227, +0.0292]
+
+READ: trust the CLUSTER-boot CI. CI>0 -> residual within-charge skill (remedy can land).
+      CI incl 0 with few clusters / wide CI -> INCONCLUSIVE (underpowered), NOT 'treatment null'.
+[dump] -> paper_v0_7_1/release/results/cce_within_charge_v2_results.json

@@ -1,0 +1,591 @@
+{
+  "bench": "cail2022",
+  "n_eligible_qids": 40,
+  "n_qids_in_strata": 40,
+  "n_strata": 19,
+  "small_strata_n_lt_3": [
+    "滥伐林木罪",
+    "诈骗罪",
+    "妨害公务罪",
+    "走私、贩卖、运输、制造毒品罪",
+    "寻衅滋事罪",
+    "故意毁坏财物罪",
+    "掩饰、隐瞒犯罪所得、犯罪所得收益罪",
+    "盗窃罪",
+    "危险驾驶罪",
+    "非法持有、私藏枪支、弹药罪",
+    "受贿罪",
+    "开设赌场罪",
+    "交通肇事罪",
+    "敲诈勒索罪",
+    "故意伤害罪",
+    "容留他人吸毒罪",
+    "抢劫罪"
+  ],
+  "strata_size_distribution": [
+    4,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+  ],
+  "main_systems": [
+    "BM25",
+    "BGE-M3",
+    "SAILER",
+    "RoBERTa",
+    "Qwen3-8B-Reranker"
+  ],
+  "upper_bound_systems": [
+    "KELLER"
+  ],
+  "stratified_estimand_primary": "equal_strata_macro",
+  "stratified_estimand_sensitivity": "query_weighted",
+  "per_system_standard_matched_denominator": {
+    "BM25": {
+      "mean_qw": 0.763843622553224,
+      "mean_eqstrata": 0.7644255034545144,
+      "ci_low_eqstrata": 0.6968192749614568,
+      "ci_high_eqstrata": 0.8296308094600343
+    },
+    "BGE-M3": {
+      "mean_qw": 0.7887190163299035,
+      "mean_eqstrata": 0.7717902006855352,
+      "ci_low_eqstrata": 0.6979316508614783,
+      "ci_high_eqstrata": 0.8407087063286571
+    },
+    "SAILER": {
+      "mean_qw": 0.8154937323356635,
+      "mean_eqstrata": 0.8006149173908217,
+      "ci_low_eqstrata": 0.7367748139600446,
+      "ci_high_eqstrata": 0.8609732572830859
+    },
+    "RoBERTa": {
+      "mean_qw": 0.751872260077597,
+      "mean_eqstrata": 0.7319526411113962,
+      "ci_low_eqstrata": 0.6578564716631489,
+      "ci_high_eqstrata": 0.8032066401894695
+    },
+    "Qwen3-8B-Reranker": {
+      "mean_qw": 0.8510914330754025,
+      "mean_eqstrata": 0.8378585931940261,
+      "ci_low_eqstrata": 0.7761332166253195,
+      "ci_high_eqstrata": 0.8916230533386906
+    },
+    "KELLER": {
+      "mean_qw": 0.8016169669283733,
+      "mean_eqstrata": 0.7902702188902176,
+      "ci_low_eqstrata": 0.7333668519545486,
+      "ci_high_eqstrata": 0.8403143613437513
+    }
+  },
+  "per_system_standard_all_eligible": {
+    "BM25": {
+      "mean_ndcg10_all_eligible": 0.763843622553224,
+      "n_used": 40
+    },
+    "BGE-M3": {
+      "mean_ndcg10_all_eligible": 0.7887190163299035,
+      "n_used": 40
+    },
+    "SAILER": {
+      "mean_ndcg10_all_eligible": 0.8154937323356635,
+      "n_used": 40
+    },
+    "RoBERTa": {
+      "mean_ndcg10_all_eligible": 0.751872260077597,
+      "n_used": 40
+    },
+    "Qwen3-8B-Reranker": {
+      "mean_ndcg10_all_eligible": 0.8510914330754025,
+      "n_used": 40
+    },
+    "KELLER": {
+      "mean_ndcg10_all_eligible": 0.8016169669283733,
+      "n_used": 40
+    }
+  },
+  "per_system_stratified": {
+    "BM25": {
+      "equal_strata_macro": 0.7644255034545144,
+      "ci_low": 0.696654899758189,
+      "ci_high": 0.8297335493157602,
+      "query_weighted": 0.763843622553224
+    },
+    "BGE-M3": {
+      "equal_strata_macro": 0.7717902006855352,
+      "ci_low": 0.7006265916790426,
+      "ci_high": 0.8417857565635207,
+      "query_weighted": 0.7887190163299035
+    },
+    "SAILER": {
+      "equal_strata_macro": 0.8006149173908217,
+      "ci_low": 0.7353248377983409,
+      "ci_high": 0.8622182485778059,
+      "query_weighted": 0.8154937323356635
+    },
+    "RoBERTa": {
+      "equal_strata_macro": 0.7319526411113962,
+      "ci_low": 0.6574458873086889,
+      "ci_high": 0.8050661371304382,
+      "query_weighted": 0.751872260077597
+    },
+    "Qwen3-8B-Reranker": {
+      "equal_strata_macro": 0.8378585931940261,
+      "ci_low": 0.7745276840564408,
+      "ci_high": 0.8905506784101023,
+      "query_weighted": 0.8510914330754025
+    },
+    "KELLER": {
+      "equal_strata_macro": 0.7902702188902176,
+      "ci_low": 0.7323712891354546,
+      "ci_high": 0.8406385184832467,
+      "query_weighted": 0.8016169669283733
+    }
+  },
+  "per_strata_per_system": {
+    "BM25": {
+      "非法经营罪": 0.9336792606334642,
+      "滥伐林木罪": 0.6936836274780399,
+      "诈骗罪": 0.6274000569756969,
+      "妨害公务罪": 0.5771422346291125,
+      "走私、贩卖、运输、制造毒品罪": 0.97248852921274,
+      "非法拘禁罪": 0.6082742948939217,
+      "寻衅滋事罪": 0.6222219526284303,
+      "故意毁坏财物罪": 0.719305126944829,
+      "掩饰、隐瞒犯罪所得、犯罪所得收益罪": 0.7038028658511793,
+      "盗窃罪": 0.8939061798975165,
+      "危险驾驶罪": 0.8745284743461783,
+      "非法持有、私藏枪支、弹药罪": 0.9280934125714682,
+      "受贿罪": 0.4881887249963353,
+      "开设赌场罪": 0.8533013538307714,
+      "交通肇事罪": 0.8987583839637469,
+      "敲诈勒索罪": 0.5964956898773188,
+      "故意伤害罪": 0.7664059454078658,
+      "容留他人吸毒罪": 1.0,
+      "抢劫罪": 0.7664084514971583
+    },
+    "BGE-M3": {
+      "非法经营罪": 0.9257955305519945,
+      "滥伐林木罪": 0.5537311243682563,
+      "诈骗罪": 0.6916151063812215,
+      "妨害公务罪": 0.8248521679591929,
+      "走私、贩卖、运输、制造毒品罪": 0.9469434085067714,
+      "非法拘禁罪": 0.8716393735892558,
+      "寻衅滋事罪": 0.7656922622803493,
+      "故意毁坏财物罪": 0.5828756552480503,
+      "掩饰、隐瞒犯罪所得、犯罪所得收益罪": 0.7548437680739489,
+      "盗窃罪": 0.8113442130545825,
+      "危险驾驶罪": 0.6192930130627473,
+      "非法持有、私藏枪支、弹药罪": 0.8425502392497075,
+      "受贿罪": 0.5618238790563765,
+      "开设赌场罪": 1.0,
+      "交通肇事罪": 0.9400706356949953,
+      "敲诈勒索罪": 0.75178120676646,
+      "故意伤害罪": 0.7836403789161213,
+      "容留他人吸毒罪": 1.0,
+      "抢劫罪": 0.4355218502651359
+    },
+    "SAILER": {
+      "非法经营罪": 0.9415176054399825,
+      "滥伐林木罪": 0.7454934987774688,
+      "诈骗罪": 0.753690137694033,
+      "妨害公务罪": 0.877722793824439,
+      "走私、贩卖、运输、制造毒品罪": 0.8708531810295932,
+      "非法拘禁罪": 0.842331883307098,
+      "寻衅滋事罪": 0.5353280523329469,
+      "故意毁坏财物罪": 0.7461261981057457,
+      "掩饰、隐瞒犯罪所得、犯罪所得收益罪": 0.8068917941054596,
+      "盗窃罪": 0.7868909621689724,
+      "危险驾驶罪": 0.5644247508133858,
+      "非法持有、私藏枪支、弹药罪": 0.8493946740315323,
+      "受贿罪": 0.5291784724150358,
+      "开设赌场罪": 0.9603732400647547,
+      "交通肇事罪": 0.9334739949321356,
+      "敲诈勒索罪": 0.7678839165559552,
+      "故意伤害罪": 0.700108274827073,
+      "容留他人吸毒罪": 1.0,
+      "抢劫罪": 1.0
+    },
+    "RoBERTa": {
+      "非法经营罪": 0.9118443028752999,
+      "滥伐林木罪": 0.669828909003561,
+      "诈骗罪": 0.7713217079183415,
+      "妨害公务罪": 0.6892272132151432,
+      "走私、贩卖、运输、制造毒品罪": 0.9305687780632227,
+      "非法拘禁罪": 0.8319555087338462,
+      "寻衅滋事罪": 0.4806327835594066,
+      "故意毁坏财物罪": 0.6922369138672226,
+      "掩饰、隐瞒犯罪所得、犯罪所得收益罪": 0.5776703893618773,
+      "盗窃罪": 0.6890536602743778,
+      "危险驾驶罪": 0.649239192985594,
+      "非法持有、私藏枪支、弹药罪": 0.7577469472819085,
+      "受贿罪": 0.3881528556058977,
+      "开设赌场罪": 0.9628090235398569,
+      "交通肇事罪": 0.9227128302108009,
+      "敲诈勒索罪": 0.6008747850653767,
+      "故意伤害罪": 0.6106164520641542,
+      "容留他人吸毒罪": 1.0,
+      "抢劫罪": 0.7706079274906419
+    },
+    "Qwen3-8B-Reranker": {
+      "非法经营罪": 0.9668656750434009,
+      "滥伐林木罪": 0.7093272707736487,
+      "诈骗罪": 0.8388482489645476,
+      "妨害公务罪": 0.9353357493855781,
+      "走私、贩卖、运输、制造毒品罪": 0.9526058178152246,
+      "非法拘禁罪": 0.9578675009956658,
+      "寻衅滋事罪": 0.4838699973761548,
+      "故意毁坏财物罪": 0.8474312995770297,
+      "掩饰、隐瞒犯罪所得、犯罪所得收益罪": 0.9683350987311874,
+      "盗窃罪": 0.835579609236171,
+      "危险驾驶罪": 0.6761004717038402,
+      "非法持有、私藏枪支、弹药罪": 0.9274350537576088,
+      "受贿罪": 0.7182885078555543,
+      "开设赌场罪": 0.8937684965458322,
+      "交通肇事罪": 0.8201450440740854,
+      "敲诈勒索罪": 0.9013253527016623,
+      "故意伤害罪": 0.8637593848652854,
+      "容留他人吸毒罪": 0.96331803895032,
+      "抢劫罪": 0.6591066523336988
+    },
+    "KELLER": {
+      "非法经营罪": 0.8946954904931224,
+      "滥伐林木罪": 0.7505530097547628,
+      "诈骗罪": 0.6737618114913342,
+      "妨害公务罪": 0.860177852521141,
+      "走私、贩卖、运输、制造毒品罪": 0.9035735090382923,
+      "非法拘禁罪": 0.8785537996860822,
+      "寻衅滋事罪": 0.6867598981586089,
+      "故意毁坏财物罪": 0.44388511392958074,
+      "掩饰、隐瞒犯罪所得、犯罪所得收益罪": 0.8770298186110359,
+      "盗窃罪": 0.7872642605417053,
+      "危险驾驶罪": 0.6350584024407196,
+      "非法持有、私藏枪支、弹药罪": 0.8103296475944646,
+      "受贿罪": 0.78830716802312,
+      "开设赌场罪": 0.9338449443181405,
+      "交通肇事罪": 0.8582425318466905,
+      "敲诈勒索罪": 0.8004634616631325,
+      "故意伤害罪": 0.7749844748166517,
+      "容留他人吸毒罪": 0.9526058178152246,
+      "抢劫罪": 0.7050431461703274
+    }
+  },
+  "pairwise_main_FWER": {
+    "BM25__VS__BGE-M3": {
+      "standard_delta": -0.024875393776679466,
+      "standard_ci": [
+        -0.09588751496906577,
+        0.05013510995402656
+      ],
+      "standard_p_raw": 0.5363463653634637,
+      "stratified_delta": -0.007364697231020731,
+      "stratified_ci": [
+        -0.07401264256520002,
+        0.06112936364328784
+      ],
+      "stratified_p_raw": 0.8189181081891811,
+      "standard_holm_adj_p": 1.0,
+      "standard_significant": false,
+      "stratified_holm_adj_p": 1.0,
+      "stratified_significant": false,
+      "gate_trigger_a": false
+    },
+    "BM25__VS__SAILER": {
+      "standard_delta": -0.051650109782439446,
+      "standard_ci": [
+        -0.11328387867308741,
+        0.009949856433684283
+      ],
+      "standard_p_raw": 0.0983901609839016,
+      "stratified_delta": -0.03618941393630728,
+      "stratified_ci": [
+        -0.09878822682168331,
+        0.027159233503349235
+      ],
+      "stratified_p_raw": 0.2705729427057294,
+      "standard_holm_adj_p": 0.5903409659034096,
+      "standard_significant": false,
+      "stratified_holm_adj_p": 1.0,
+      "stratified_significant": false,
+      "gate_trigger_a": false
+    },
+    "BM25__VS__RoBERTa": {
+      "standard_delta": 0.011971362475627023,
+      "standard_ci": [
+        -0.04964612059703867,
+        0.07308142997347339
+      ],
+      "standard_p_raw": 0.6631336866313369,
+      "stratified_delta": 0.032472862343118095,
+      "stratified_ci": [
+        -0.022448359734721184,
+        0.08582057265698695
+      ],
+      "stratified_p_raw": 0.24117588241175883,
+      "standard_holm_adj_p": 1.0,
+      "standard_significant": false,
+      "stratified_holm_adj_p": 1.0,
+      "stratified_significant": false,
+      "gate_trigger_a": false
+    },
+    "BM25__VS__Qwen3-8B-Reranker": {
+      "standard_delta": -0.08724781052217845,
+      "standard_ci": [
+        -0.1659150158244139,
+        -0.009157595146621417
+      ],
+      "standard_p_raw": 0.025197480251974803,
+      "stratified_delta": -0.07343308973951171,
+      "stratified_ci": [
+        -0.14824127842452306,
+        -0.0002602673557995019
+      ],
+      "stratified_p_raw": 0.048795120487951205,
+      "standard_holm_adj_p": 0.20157984201579843,
+      "standard_significant": false,
+      "stratified_holm_adj_p": 0.34156584341565843,
+      "stratified_significant": false,
+      "gate_trigger_a": false
+    },
+    "BGE-M3__VS__SAILER": {
+      "standard_delta": -0.02677471600575998,
+      "standard_ci": [
+        -0.10167261313126054,
+        0.02960952307843231
+      ],
+      "standard_p_raw": 0.44275572442755723,
+      "stratified_delta": -0.028824716705286548,
+      "stratified_ci": [
+        -0.10537525841882085,
+        0.032406702887155525
+      ],
+      "stratified_p_raw": 0.42415758424157585,
+      "standard_holm_adj_p": 1.0,
+      "standard_significant": false,
+      "stratified_holm_adj_p": 1.0,
+      "stratified_significant": false,
+      "gate_trigger_a": false
+    },
+    "BGE-M3__VS__RoBERTa": {
+      "standard_delta": 0.03684675625230649,
+      "standard_ci": [
+        -0.02354181177082277,
+        0.0920871884760761
+      ],
+      "standard_p_raw": 0.21537846215378462,
+      "stratified_delta": 0.03983755957413883,
+      "stratified_ci": [
+        -0.024602752170819295,
+        0.09783148269516015
+      ],
+      "stratified_p_raw": 0.21057894210578942,
+      "standard_holm_adj_p": 0.9819018098190181,
+      "standard_significant": false,
+      "stratified_holm_adj_p": 1.0,
+      "stratified_significant": false,
+      "gate_trigger_a": false
+    },
+    "BGE-M3__VS__Qwen3-8B-Reranker": {
+      "standard_delta": -0.06237241674549898,
+      "standard_ci": [
+        -0.11352182332010823,
+        -0.004916750488991179
+      ],
+      "standard_p_raw": 0.03519648035196481,
+      "stratified_delta": -0.06606839250849099,
+      "stratified_ci": [
+        -0.12084503823244934,
+        -0.005378749929922831
+      ],
+      "stratified_p_raw": 0.036396360363963605,
+      "standard_holm_adj_p": 0.24637536246375363,
+      "standard_significant": false,
+      "stratified_holm_adj_p": 0.29117088291170884,
+      "stratified_significant": false,
+      "gate_trigger_a": false
+    },
+    "SAILER__VS__RoBERTa": {
+      "standard_delta": 0.06362147225806647,
+      "standard_ci": [
+        0.031337151602578134,
+        0.09962515827151903
+      ],
+      "standard_p_raw": 0.00019998000199980003,
+      "stratified_delta": 0.06866227627942538,
+      "stratified_ci": [
+        0.02984468058870655,
+        0.10935567040418591
+      ],
+      "stratified_p_raw": 0.00039996000399960006,
+      "standard_holm_adj_p": 0.001999800019998,
+      "standard_significant": true,
+      "stratified_holm_adj_p": 0.003999600039996,
+      "stratified_significant": true,
+      "gate_trigger_a": false
+    },
+    "SAILER__VS__Qwen3-8B-Reranker": {
+      "standard_delta": -0.035597700739739,
+      "standard_ci": [
+        -0.08372292319949695,
+        0.020799415352692644
+      ],
+      "standard_p_raw": 0.19638036196380362,
+      "stratified_delta": -0.037243675803204444,
+      "stratified_ci": [
+        -0.08849358528153724,
+        0.019788414418910393
+      ],
+      "stratified_p_raw": 0.19318068193180682,
+      "standard_holm_adj_p": 0.9819018098190181,
+      "standard_significant": false,
+      "stratified_holm_adj_p": 1.0,
+      "stratified_significant": false,
+      "gate_trigger_a": false
+    },
+    "RoBERTa__VS__Qwen3-8B-Reranker": {
+      "standard_delta": -0.09921917299780547,
+      "standard_ci": [
+        -0.15729946518527563,
+        -0.04239560045991725
+      ],
+      "standard_p_raw": 0.00039996000399960006,
+      "stratified_delta": -0.1059059520826298,
+      "stratified_ci": [
+        -0.171726265405461,
+        -0.04190292211020935
+      ],
+      "stratified_p_raw": 0.0011998800119988001,
+      "standard_holm_adj_p": 0.0035996400359964006,
+      "standard_significant": true,
+      "stratified_holm_adj_p": 0.010798920107989201,
+      "stratified_significant": true,
+      "gate_trigger_a": false
+    }
+  },
+  "pairwise_keller_upperbound_NOT_FWER": {
+    "KELLER__VS__BM25": {
+      "standard_delta": 0.03777334437514923,
+      "standard_ci": [
+        -0.03656561096764888,
+        0.11391473759540428
+      ],
+      "standard_p_raw": 0.33436656334366566,
+      "stratified_delta": 0.02584471543570335,
+      "stratified_ci": [
+        -0.044012609513628245,
+        0.09814587763691668
+      ],
+      "stratified_p_raw": 0.47255274472552744,
+      "note": "NOT in FWER family; KELLER counterfactual upper bound only."
+    },
+    "KELLER__VS__BGE-M3": {
+      "standard_delta": 0.012897950598469765,
+      "standard_ci": [
+        -0.028469686175768984,
+        0.06342835957383082
+      ],
+      "standard_p_raw": 0.5993400659934006,
+      "stratified_delta": 0.01848001820468262,
+      "stratified_ci": [
+        -0.026558214434039426,
+        0.06915947539867456
+      ],
+      "stratified_p_raw": 0.46895310468953105,
+      "note": "NOT in FWER family; KELLER counterfactual upper bound only."
+    },
+    "KELLER__VS__SAILER": {
+      "standard_delta": -0.013876765407290215,
+      "standard_ci": [
+        -0.07129348382118533,
+        0.04092100018529692
+      ],
+      "standard_p_raw": 0.646935306469353,
+      "stratified_delta": -0.010344698500603927,
+      "stratified_ci": [
+        -0.06907749915353653,
+        0.04458733932075341
+      ],
+      "stratified_p_raw": 0.716928307169283,
+      "note": "NOT in FWER family; KELLER counterfactual upper bound only."
+    },
+    "KELLER__VS__RoBERTa": {
+      "standard_delta": 0.049744706850776255,
+      "standard_ci": [
+        -0.009409047366110231,
+        0.11471706303428708
+      ],
+      "standard_p_raw": 0.098990100989901,
+      "stratified_delta": 0.058317577778821454,
+      "stratified_ci": [
+        -0.00613280893250306,
+        0.1269220596643998
+      ],
+      "stratified_p_raw": 0.0807919208079192,
+      "note": "NOT in FWER family; KELLER counterfactual upper bound only."
+    },
+    "KELLER__VS__Qwen3-8B-Reranker": {
+      "standard_delta": -0.04947446614702922,
+      "standard_ci": [
+        -0.10189741902527709,
+        0.00034832307549580117
+      ],
+      "standard_p_raw": 0.05219478052194781,
+      "stratified_delta": -0.04758837430380837,
+      "stratified_ci": [
+        -0.10272772167806618,
+        0.00248124580997844
+      ],
+      "stratified_p_raw": 0.06239376062393761,
+      "note": "NOT in FWER family; KELLER counterfactual upper bound only."
+    }
+  },
+  "rank_top3_standard": [
+    "Qwen3-8B-Reranker",
+    "SAILER",
+    "BGE-M3"
+  ],
+  "rank_top3_stratified": [
+    "Qwen3-8B-Reranker",
+    "SAILER",
+    "BGE-M3"
+  ],
+  "rank_reversal_top3": false,
+  "decision_gate_a_significance_change": false,
+  "decision_gate_b_rank_reversal": false,
+  "decision_stratified_trigger": false,
+  "decision_text": "Charge-stratified evaluation: no trigger on this benchmark (null).",
+  "input_files_sha256": {
+    "qrels": "3ec2a9f97c8e9ac1505dea771e3d8959f91e7bb7a9a75e3393f2225e523e78ee",
+    "gold_source": "c3b88b1059a60fdd4b6c13cc7d4335eaa17119fda567293f15f3da0e36b0c448",
+    "gold_source_path": "./data/CAIL2022/query_stage2_valid_onlystage2_40.json",
+    "system_BM25": "7ff45085ca5aec011ba528f6a1f334dcb54c72397318e6b728e6e7788d172fb6",
+    "system_BGE-M3": "53e657c30b3e5aca59301ea48e333622380cc18b0cbe4c489e27bf473d186733",
+    "system_SAILER": "10754d1d2c29e8279befc96ad5803e52c2e55c0c2eef4ca685f7d6a86b2cb264",
+    "system_RoBERTa": "ccde6b1e6100c7798a4d7cb9ee7e809088a1a140b57449eea940f251522c527e",
+    "system_Qwen3-8B-Reranker": "bc33b0cafdd4ff9b2526f9b6d6e34d5433254d700fc2dd45d628a20ebc95a95a",
+    "system_KELLER": "243d05c83b87d6d57ca2334a609f63bb884d6d4dab6fcdbbf6ba9ba837ed4f1b"
+  },
+  "script_sha256": "16979c8a7120f457681bdd86715e67ef054b4b7757c592fd73fbbf270261751b",
+  "ndcg_k": 10,
+  "bootstrap_seed": 20260528,
+  "bootstrap_B": 10000,
+  "fwer_alpha": 0.05,
+  "fwer_correction": "Holm-Bonferroni over MAIN_SYSTEMS pairs only (10 pairs)",
+  "ndcg_formula": "KELLER official: gain = 2^(g-1) if g>=1 else 0; did-desc tie-break",
+  "timestamp_utc": "2026-06-05T05:41:36Z"
+}

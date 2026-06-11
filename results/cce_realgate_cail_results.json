@@ -1,0 +1,56 @@
+{
+  "script": "cce_cail_real_gate.py",
+  "date": "2026-06-10",
+  "n_q": 40,
+  "keller_base_ndcg10": 0.8016169669283734,
+  "gates": {
+    "KELLER-self gate (real, AUC 0.92)": {
+      "gain": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_deltas": [
+        0.0,
+        0.0
+      ],
+      "beats": false
+    },
+    "lexical gate (real, AUC 0.76)": {
+      "gain": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_deltas": [
+        0.0,
+        0.0
+      ],
+      "beats": false
+    },
+    "KELLER+lexical gate (real)": {
+      "gain": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_deltas": [
+        0.0,
+        0.0
+      ],
+      "beats": false
+    },
+    "ORACLE gate (upper bound)": {
+      "gain": 0.04051055957926735,
+      "ci95": [
+        0.00014981645632364536,
+        0.08180446636137197
+      ],
+      "fold_deltas": [
+        1.5,
+        1.25
+      ],
+      "beats": true
+    }
+  }
+}

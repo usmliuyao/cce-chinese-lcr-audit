@@ -1,0 +1,53 @@
+{
+  "script": "cce_cail_crosscharge.py",
+  "date": "2026-06-10",
+  "pairs": 3989,
+  "relevant_ge2": 861,
+  "crossrel": 415,
+  "crossrel_share": 0.4819976771196283,
+  "grade_structure": {
+    "2": [
+      207,
+      338
+    ],
+    "3": [
+      208,
+      523
+    ]
+  },
+  "within_cross_auc": {
+    "KELLER": {
+      "macro_auc": 0.9185494577292074,
+      "ci95": [
+        0.8836487959889875,
+        0.9488928958993362
+      ],
+      "n_q": 31
+    },
+    "lexical": {
+      "macro_auc": 0.762449667753184,
+      "ci95": [
+        0.6887578268625875,
+        0.8291506319284406
+      ]
+    },
+    "severity": {
+      "macro_auc": 0.5456521869380184,
+      "ci95": [
+        0.5090345485684311,
+        0.5859266257707776
+      ]
+    }
+  },
+  "granularity_collapse": {
+    "share_raw": 0.4819976771196283,
+    "share_collapsed": 0.44715447154471544,
+    "crossrel_collapsed": 385,
+    "relevant_defined": 861,
+    "rule": "compound statutory names split on 、 with trailing-object completion"
+  },
+  "chargepairs": {
+    "distinct": 84,
+    "recurring_ge2q": 13
+  }
+}

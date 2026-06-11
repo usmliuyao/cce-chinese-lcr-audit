@@ -1,0 +1,61 @@
+{
+ "script": "idea-stage/b_chargepool_fusion_v2.py",
+ "date": "2026-06-11",
+ "task": "LeCaRDv2 first-stage retrieval, macro R@100, grade>=1, 159 test queries",
+ "framing": "POSITIVE-CONTROL INSTRUMENT (not a retrieval method) — operationalizes the charge confound at first stage",
+ "headline": {
+  "baseline_wRRF_BM25_dense_R100": 0.5602,
+  "carrf_fusedvote_filter_R100": 0.5852,
+  "delta_R100": 0.025,
+  "ci95": [
+   0.0128,
+   0.0373
+  ],
+  "bonferroni_m6_ci": [
+   0.0077,
+   0.0412
+  ],
+  "oracle_charge_pool_R100": 0.623,
+  "oracle_delta_R100": 0.0628,
+  "fraction_of_oracle_gap_recovered": 0.4
+ },
+ "placebo": {
+  "offset_wrong_charge_delta": -0.0379,
+  "offset_ci95": [
+   -0.0506,
+   -0.0254
+  ],
+  "random_bigcharge_delta": -0.0515,
+  "random_ci95": [
+   -0.0598,
+   -0.0437
+  ],
+  "read": "both wrong-charge controls strictly HURT (CIs exclude 0) -> gain is charge-membership info, not fusion arithmetic"
+ },
+ "deep_recall": {
+  "BM25_R1000": 0.741,
+  "dense_R1000": 0.8174,
+  "wRRF2_R1000": 0.8723,
+  "carrf_fusedvote_R1000": 0.886,
+  "oracle_R1000": 0.9349,
+  "note": "dense ranks provenance unverified; affects absolute recall not the paired delta (both fusion arms share dense)"
+ },
+ "shapley_charge_channel_share": {
+  "median": 0.417,
+  "IQR": [
+   0.356,
+   0.472
+  ]
+ },
+ "disclosure": "exploratory single-split on 159 first-stage queries; self-predicted-charge predictor selected post-hoc over six tried deployable variants -> Bonferroni m=6 reported; FILTER==POOLRANK chargelist semantics identical at all depths; per-query deltas in cce_carrf_perquery_deltas.json",
+ "codex_method_gate_verdict": {
+  "account": "codex2",
+  "thread": "019eb543-82b1-79d1-9fa2-ed46e24cb622",
+  "novelty_0_10": 2.5,
+  "as_method_0_10": 3,
+  "as_instrument_0_10": 6,
+  "verdict": "INSTRUMENT, not method",
+  "P_findings_instrument_section": 0.58,
+  "closest_prior": "Liu & Croft SIGIR 2004 (cluster-based retrieval); GLIER (legal-domain collision)"
+ }
+}

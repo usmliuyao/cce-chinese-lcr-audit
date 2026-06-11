@@ -1,0 +1,97 @@
+{
+  "bench": "cail2022_stage2",
+  "n_eligible_qids": 40,
+  "n_strata": 19,
+  "main_systems": [
+    "BM25",
+    "BGE-M3",
+    "SAILER",
+    "RoBERTa",
+    "Qwen3-8B-Reranker"
+  ],
+  "upper_bound_systems": [
+    "KELLER"
+  ],
+  "per_system": {
+    "BM25": {
+      "ndcg10_mean": 0.763843622553224,
+      "ci_low": 0.6958047219822134,
+      "ci_high": 0.8329393120278871,
+      "n_used": 40
+    },
+    "BGE-M3": {
+      "ndcg10_mean": 0.7887190163299035,
+      "ci_low": 0.6989677789255633,
+      "ci_high": 0.8408721350502376,
+      "n_used": 40
+    },
+    "SAILER": {
+      "ndcg10_mean": 0.8154937323356635,
+      "ci_low": 0.735601728212158,
+      "ci_high": 0.8624750155325817,
+      "n_used": 40
+    },
+    "RoBERTa": {
+      "ndcg10_mean": 0.751872260077597,
+      "ci_low": 0.6577140994259509,
+      "ci_high": 0.8041598405135293,
+      "n_used": 40
+    },
+    "Qwen3-8B-Reranker": {
+      "ndcg10_mean": 0.8526729285208077,
+      "ci_low": 0.7770146201547403,
+      "ci_high": 0.8938587537817304,
+      "n_used": 40
+    },
+    "KELLER": {
+      "ndcg10_mean": 0.8016169669283733,
+      "ci_low": 0.7342047231771437,
+      "ci_high": 0.8403437487598886,
+      "n_used": 40
+    },
+    "oracle": {
+      "ndcg10_mean": 0.8313601814103873,
+      "ci_low": 0.7557601135756669,
+      "ci_high": 0.8766002183154834,
+      "n_used": 40
+    },
+    "predicted_charge_oracle_oracle": {
+      "ndcg10_mean": 0.7242625358102348,
+      "ci_low": 0.6414332861649917,
+      "ci_high": 0.7977434427196524,
+      "n_used": 40
+    },
+    "predicted_charge_cascade": {
+      "ndcg10_mean": 0.7416189875580128,
+      "ci_low": 0.6564874751874744,
+      "ci_high": 0.8202082691961117,
+      "n_used": 40
+    }
+  },
+  "gap_closure": {
+    "best_trained_baseline": "Qwen3-8B-Reranker",
+    "best_trained_ndcg": 0.8526729285208077,
+    "bm25_ndcg": 0.763843622553224,
+    "gap": 0.08882930596758365,
+    "predicted_charge_cascade_closure_pct": -25.019485127263764,
+    "predicted_charge_oracle_closure_pct": -44.55859055955417,
+    "note": "best_trained excludes KELLER (which is upper-bound only); chosen as max of {BGE-M3, SAILER, RoBERTa, Qwen3-8B-Reranker}"
+  },
+  "classifier_inference_top1_acc_on_cail": "0.410 (from infer_charge_classifier_cail.py)",
+  "input_files_sha256": {
+    "qrels": "3ec2a9f97c8e9ac1505dea771e3d8959f91e7bb7a9a75e3393f2225e523e78ee",
+    "cand_charges": "d89ade5bfdddfb715455545e87f734ad7c4e3e465595d27c655e7f5e623eb421",
+    "predictions": "16e813141aa861fec667e39018207c35b68308eb39f48a3b4a635e90e0497b77",
+    "system_BM25": "7ff45085ca5aec011ba528f6a1f334dcb54c72397318e6b728e6e7788d172fb6",
+    "system_BGE-M3": "53e657c30b3e5aca59301ea48e333622380cc18b0cbe4c489e27bf473d186733",
+    "system_SAILER": "10754d1d2c29e8279befc96ad5803e52c2e55c0c2eef4ca685f7d6a86b2cb264",
+    "system_RoBERTa": "ccde6b1e6100c7798a4d7cb9ee7e809088a1a140b57449eea940f251522c527e",
+    "system_Qwen3-8B-Reranker": "bc33b0cafdd4ff9b2526f9b6d6e34d5433254d700fc2dd45d628a20ebc95a95a",
+    "system_KELLER": "243d05c83b87d6d57ca2334a609f63bb884d6d4dab6fcdbbf6ba9ba837ed4f1b"
+  },
+  "script_sha256": "2df50f9dfaa84fd2ea5936d3cdf577cd70d57c6c2f1c71bcc54d8492cdeecde8",
+  "bootstrap_seed": 20260528,
+  "bootstrap_B": 10000,
+  "ndcg_formula": "KELLER official: 2^(g-1) if g>=1 else 0; did-desc tie-break",
+  "timestamp_utc": "2026-05-27T07:40:30Z"
+}
