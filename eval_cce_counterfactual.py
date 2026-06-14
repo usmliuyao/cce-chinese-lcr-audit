@@ -345,7 +345,7 @@ def main():
     ap.add_argument("--qrels", default=None, help="Override qrels path for --bench.")
     ap.add_argument("--gold", default=None, help="Override query gold-charge source for --bench.")
     ap.add_argument("--lexicon", default=None,
-                    help="Charge occlusion whitelist JSON (provenance/audit echo only; optional — "
+                    help="Charge occlusion whitelist JSON (provenance/audit echo only; optional - "
                          "scoring consumes the PRE-OCCLUDED score JSONs, not the lexicon).")
     args = ap.parse_args()
     if args.out is None:
@@ -427,7 +427,7 @@ def main():
         b_only = b_pairs - o_pairs
         o_only = o_pairs - b_pairs
         if b_only or o_only:
-            print(f"  WARN {s}: pool mismatch baseline vs occluded — b_only={len(b_only)} o_only={len(o_only)}",
+            print(f"  WARN {s}: pool mismatch baseline vs occluded - b_only={len(b_only)} o_only={len(o_only)}",
                   flush=True)
             # We require baseline ⊆ occluded for unbiased Δ (occluded should cover every baseline pair).
             # If baseline has pairs missing in occluded → ndcg_occ[q] uses -inf for those candidates → ranking artifact.
@@ -525,7 +525,7 @@ def main():
         pair_results[pair]["holm_adj_p"] = holm[pair]["adj_p"]
         pair_results[pair]["significant"] = holm[pair]["significant"]
 
-    # KELLER vs each main (NOT in FWER family — upper bound)
+    # KELLER vs each main (NOT in FWER family - upper bound)
     keller_pairs = {}
     for B in MAIN_SYSTEMS:
         d, lo, hi, p = paired_diff_cluster_bootstrap(
@@ -545,7 +545,7 @@ def main():
     top3_occ = rank_occ[:3]
     rank_reversal_top3 = (top3_base != top3_occ)
 
-    # Decision gate — counterfactual ANALOG of the locked protocol (not literally the
+    # Decision gate - counterfactual ANALOG of the locked protocol (not literally the
     # stratified-NDCG significance test). design axis E: rename accordingly.
     gate_a_any_sig_diff_in_drops = any(pr["significant"] for pr in pair_results.values())
     gate_b_rank_reversal = rank_reversal_top3
@@ -563,11 +563,11 @@ def main():
     sig_pairs = [p for p, pr in pair_results.items() if pr["significant"]]
     print(f"  Holm-significant differential-drop pairs (2-sided; consult sign of delta_of_drops for direction): {sig_pairs}")
     print(f"  → DECISION: {decision}")
-    print(f"\n[KELLER vs main pairs — upper-bound, not in FWER]")
+    print(f"\n[KELLER vs main pairs - upper-bound, not in FWER]")
     for pair, pr in keller_pairs.items():
         print(f"  {pair[0]} vs {pair[1]:22s}: ΔΔ = {pr['delta_of_drops']:+.4f} [{pr['ci_low']:+.4f}, {pr['ci_high']:+.4f}]  raw_p={pr['raw_p']:.4g}")
 
-    # Headline finding (design axis G) — surface KELLER-vs-others gap explicitly
+    # Headline finding (design axis G) - surface KELLER-vs-others gap explicitly
     main_drop_range = (
         min(per_sys_delta[s]["equal_strata_macro"] for s in MAIN_SYSTEMS),
         max(per_sys_delta[s]["equal_strata_macro"] for s in MAIN_SYSTEMS),

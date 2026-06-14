@@ -8,7 +8,7 @@ Charge-stratified (CCE main) estimand evaluator.
 
 For LeCaRDv2 test-160, compute under SHARED 160 qid × 4795 (qid, cand) pool:
 
-  A. STANDARD NDCG@10        (all 160 qids, macro mean) — comparison baseline
+  A. STANDARD NDCG@10        (all 160 qids, macro mean) - comparison baseline
   B. Charge-stratified NDCG@10
      B.1 equal-strata macro  (PRIMARY estimand; equal weight per charge stratum)
      B.2 query-weighted      (sensitivity check; equal weight per query)
@@ -27,7 +27,7 @@ KELLER reported SEPARATELY (per design axis D / Stage 3 design): 5 main systems
 form the FWER family; KELLER vs each of the 5 reported as 5 additional pairs
 NOT in the FWER family, labeled "upper bound on charge-independent capability".
 Rationale: KELLER's pre-cached LLM-decomposed query_fact/doc_fact dicts have
-charge as dict keys — counterfactual occlusion cannot fully strip charge from
+charge as dict keys - counterfactual occlusion cannot fully strip charge from
 KELLER's input without re-running Qwen-72B. KELLER's standard NDCG IS valid
 (no occlusion needed for main estimand), but main FWER family should be the
 5 systems whose counterfactual (next script) IS clean.
@@ -202,7 +202,7 @@ def ndcg_at_k_for_ranking(ranked_docs: List[str], rels: Dict[str, int],
     for i, r in enumerate(ideal[:k]):
         idcg += gain(r) / math.log2(i + 2)
     if idcg == 0:
-        return float("nan")  # undefined NDCG (no positive in pool) — design axis H
+        return float("nan")  # undefined NDCG (no positive in pool) - design axis H
     return dcg / idcg
 
 
@@ -380,7 +380,7 @@ def build_strata(eligible: List[str], primary_charge: Dict[str, str]) -> Dict[st
     for q in eligible:
         c = primary_charge.get(q)
         if c is None:
-            continue  # qid with no gold charge — excluded from stratified eval
+            continue  # qid with no gold charge - excluded from stratified eval
         strata[c].append(q)
     return dict(strata)
 
@@ -632,7 +632,7 @@ def main():
     strata = build_strata(eligible, data["primary_charge"])
     print(f"\n[strata] {len(strata)} unique primary charges across {len(eligible)} eligible qids")
     small_strata = {c: len(qs) for c, qs in strata.items() if len(qs) < 3}
-    print(f"  small strata (n<3): {len(small_strata)} — flagged but included")
+    print(f"  small strata (n<3): {len(small_strata)} - flagged but included")
     strata_size_dist = sorted([len(qs) for qs in strata.values()], reverse=True)
     print(f"  strata size distribution (top 10): {strata_size_dist[:10]}")
 
@@ -717,7 +717,7 @@ def main():
         pair_results[pair]["gate_trigger_a"] = (holm_std[pair]["significant"]
                                                 and not holm_stratified[pair]["significant"])
 
-    # KELLER vs each main system (5 pairs, NOT in FWER family — upper bound)
+    # KELLER vs each main system (5 pairs, NOT in FWER family - upper bound)
     keller_pairs = {}
     for B in MAIN_SYSTEMS:
         d_std, lo_s, hi_s, p_std = paired_test_cluster_bootstrap(
@@ -734,7 +734,7 @@ def main():
             "note": "NOT in FWER family; KELLER counterfactual upper bound only.",
         }
 
-    # Rank reversal check — the locked protocol wording: "rank reversal in top-3 systems".
+    # Rank reversal check - the locked protocol wording: "rank reversal in top-3 systems".
     # Strict reading: compare top-3 sets/order only, not full 5-system order.
     sys_rank_std = sorted(MAIN_SYSTEMS, key=lambda s: -standard[s]["mean_qw"])
     sys_rank_fxc = sorted(MAIN_SYSTEMS, key=lambda s: -stratified[s]["equal_strata_macro"])
