@@ -12,7 +12,7 @@ tie-break.
 
 ---
 
-## 1. Per-system score JSON (one file per system per benchmark) — REQUIRED
+## 1. Per-system score JSON (one file per system per benchmark) - REQUIRED
 
 Each retrieval/reranking system contributes one JSON file of scores over the
 shared candidate pool:
@@ -36,7 +36,7 @@ shared candidate pool:
   Stems used in the paper: `bm25`, `bge_m3`, `sailer_zh`,
   `chinese_roberta_wwm_ext`, `qwen3-reranker-8b`, `keller_ckpt600`.
 
-### 1a. Occluded score JSON (counterfactual script only) — REQUIRED for `eval_cce_counterfactual.py`
+### 1a. Occluded score JSON (counterfactual script only) - REQUIRED for `eval_cce_counterfactual.py`
 
 Identical schema to (1), but produced by re-scoring after charge-name occlusion
 of the fact fields. Default naming `"{stem}_{benchtag}occluded_scores.json"`
@@ -45,7 +45,7 @@ of the fact fields. Default naming `"{stem}_{benchtag}occluded_scores.json"`
 
 ---
 
-## 2. qrels (graded relevance labels) — REQUIRED
+## 2. qrels (graded relevance labels) - REQUIRED
 
 Two accepted formats, auto-selected by `--bench`:
 
@@ -57,7 +57,7 @@ Override path with `--qrels`. The "relevant" threshold used by the construction 
 
 ---
 
-## 3. Query gold-charge source (strata definition) — REQUIRED
+## 3. Query gold-charge source (strata definition) - REQUIRED
 
 JSON-lines, one query object per line. Two accepted schemas, auto-selected by `--bench`:
 
@@ -69,7 +69,7 @@ with `--gold`.
 
 ---
 
-## 4. Charge occlusion whitelist (counterfactual provenance) — OPTIONAL
+## 4. Charge occlusion whitelist (counterfactual provenance) - OPTIONAL
 
 `charge_whitelist.json`: a JSON **list** of 258 PRC criminal-law charge-name
 strings used to build the occlusion masks. It is bundled here

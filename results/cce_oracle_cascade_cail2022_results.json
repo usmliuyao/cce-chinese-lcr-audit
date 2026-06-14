@@ -75,7 +75,11 @@
     "gap": 0.08724781052217845,
     "predicted_charge_cascade_closure_pct": -25.47300025318308,
     "predicted_charge_oracle_closure_pct": -45.36628083397884,
-    "note": "best_trained excludes KELLER (which is upper-bound only); chosen as max of {BGE-M3, SAILER, RoBERTa, Qwen3-8B-Reranker}"
+    "note": "best_trained excludes KELLER (which is upper-bound only); chosen as max of {BGE-M3, SAILER, RoBERTa, Qwen3-8B-Reranker}",
+    "sufficiency_gap_g": 0.019731251665015215,
+    "sufficiency_closure_kappa_pct": 77.38481739894262,
+    "sufficiency_label": "out_of_spec",
+    "sufficiency_note": "g=0.0197=best_trained(0.8511)-oracle(0.8314); kappa=(oracle-BM25)/(best-BM25)=77.4% < 80% threshold => OUT OF SPEC (matches paper Table 1 + Appendix Rule 5 + PROTOCOL.md)"
   },
   "classifier_inference_top1_acc_on_cail": "0.410 (from infer_charge_classifier_cail.py)",
   "input_files_sha256": {

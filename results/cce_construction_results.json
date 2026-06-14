@@ -17,7 +17,17 @@
         "n_no_overlap": 989
       },
       "n_all_positive_pool_queries": 47,
-      "note": "LeCaRDv2 is the reference/anchor benchmark; summary statistics from the construction probe (full per-pool arrays not stored)."
+      "note": "LeCaRDv2 is the reference/anchor benchmark; summary statistics from the construction probe (full per-pool arrays not stored).",
+      "coverage_gate": {
+        "threshold_frac": 0.9,
+        "required_n": 144,
+        "n_auc_defined": 112,
+        "n_total": 160,
+        "n_skip_all_positive": 47,
+        "n_skip_all_negative": 1,
+        "passed": false,
+        "note": "Pre-registered coverage gate: macro-AUC must be defined for >=90% of pools (>=144/160). Actual 112/160 (47 all-positive + 1 all-negative pool, undefined for AUC) => gate FAILS. macro-AUC 0.871 reported regardless with full disclosure (excluded pools are most charge-homogeneous => 0.871 is a conservative estimate (argument from excluded-pool homogeneity, not a formal bound); coverage-free pooled-AUC 0.924 corroborates direction). Matches paper Section 4 construction probe."
+      }
     },
     "LeCaRDv1": {
       "benchmark": "LeCaRDv1",

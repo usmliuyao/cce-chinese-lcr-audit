@@ -1,4 +1,4 @@
-# CCE — Charge-Controlled Evaluation for Chinese Legal Case Retrieval
+# CCE - Charge-Controlled Evaluation for Chinese Legal Case Retrieval
 
 Code, result data, and the locked protocol for the paper:
 
@@ -56,7 +56,7 @@ scores (`cce_main_{v2,v1,cail2022}_results.json`), the charge-name occlusion
 
 ## Requirements
 
-Python 3.9+, `numpy`. No GPU, no model weights — the scripts consume per-system
+Python 3.9+, `numpy`. No GPU, no model weights - the scripts consume per-system
 **score JSONs**, not models.
 
 ## Reproduce a paper number

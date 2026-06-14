@@ -2,7 +2,7 @@
  "script": "idea-stage/b_chargepool_fusion_v2.py",
  "date": "2026-06-11",
  "task": "LeCaRDv2 first-stage retrieval, macro R@100, grade>=1, 159 test queries",
- "framing": "POSITIVE-CONTROL INSTRUMENT (not a retrieval method) — operationalizes the charge confound at first stage",
+ "framing": "POSITIVE-CONTROL INSTRUMENT (not a retrieval method) - operationalizes the charge confound at first stage",
  "headline": {
   "baseline_wRRF_BM25_dense_R100": 0.5602,
   "carrf_fusedvote_filter_R100": 0.5852,
